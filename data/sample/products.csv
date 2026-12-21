@@ -1,0 +1,36 @@
+product_id,product_name,category,unit_price,unit_cost
+1,Compact Headphones,Electronics,778.08,510.0
+2,Ultra Speaker,Electronics,155.57,115.47
+3,Smart Monitor,Electronics,705.67,385.48
+4,Ultra Keyboard,Electronics,560.28,267.13
+5,Ultra Webcam,Electronics,221.8,154.64
+6,Classic Charger,Electronics,693.16,492.25
+7,Premium Tablet,Electronics,483.13,240.45
+8,Classic Blender,Home & Kitchen,173.78,99.23
+9,Compact Kettle,Home & Kitchen,51.61,36.77
+10,Ultra Cookware Set,Home & Kitchen,202.83,106.45
+11,Compact Lamp,Home & Kitchen,23.53,13.13
+12,Smart Storage Box,Home & Kitchen,74.47,51.91
+13,Classic Toaster,Home & Kitchen,156.87,76.42
+14,Ultra Jacket,Apparel,50.08,29.88
+15,Essential Sneakers,Apparel,40.75,28.98
+16,Premium T-Shirt,Apparel,64.92,45.53
+17,Premium Jeans,Apparel,123.6,81.16
+18,Compact Hoodie,Apparel,18.98,8.82
+19,Compact Backpack,Apparel,139.28,89.73
+20,Classic Yoga Mat,Sports,93.42,53.52
+21,Classic Dumbbells,Sports,278.04,205.79
+22,Eco Tent,Sports,156.97,76.87
+23,Premium Water Bottle,Sports,196.35,88.86
+24,Premium Bike Helmet,Sports,198.59,145.55
+25,Essential Running Belt,Sports,141.38,79.59
+26,Premium Moisturizer,Beauty,44.56,22.97
+27,Smart Shampoo,Beauty,62.88,43.85
+28,Essential Sunscreen,Beauty,55.1,24.92
+29,Premium Lip Balm,Beauty,53.16,33.39
+30,Pro Face Wash,Beauty,31.07,14.99
+31,Essential Cookbook,Books,18.45,9.83
+32,Premium Novel,Books,39.46,20.85
+33,Compact Travel Guide,Books,12.53,7.58
+34,Smart Biography,Books,40.99,28.35
+35,Classic Notebook,Books,31.42,20.56

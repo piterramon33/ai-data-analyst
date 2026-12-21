@@ -1,0 +1,801 @@
+customer_id,signup_date,region,acquisition_channel,loyalty_tier
+1,2024-09-26,South,Paid Search,Silver
+2,2025-10-02,Central,Organic,Bronze
+3,2024-01-15,North,Paid Search,Bronze
+4,2023-03-26,Central,Paid Search,Bronze
+5,2024-07-18,West,Paid Search,Silver
+6,2023-08-18,South,Email,Bronze
+7,2024-05-21,East,Organic,Bronze
+8,2024-11-14,East,Referral,Bronze
+9,2025-03-24,Central,Organic,Bronze
+10,2023-09-10,Central,Social,Gold
+11,2024-02-24,Central,Paid Search,Silver
+12,2025-10-16,South,Social,Silver
+13,2023-12-16,West,Social,Gold
+14,2023-12-12,East,Social,Bronze
+15,2025-08-05,North,Referral,Bronze
+16,2023-12-09,South,Email,Silver
+17,2025-01-12,Central,Paid Search,Bronze
+18,2023-01-30,South,Organic,Silver
+19,2024-03-10,North,Paid Search,Silver
+20,2024-02-02,South,Email,Gold
+21,2024-05-20,South,Social,Bronze
+22,2024-07-12,Central,Social,Bronze
+23,2025-01-13,West,Social,Silver
+24,2025-03-27,West,Organic,Bronze
+25,2024-04-10,South,Email,Silver
+26,2024-07-12,Central,Email,Bronze
+27,2023-04-04,North,Referral,Bronze
+28,2024-09-20,East,Organic,Silver
+29,2025-01-19,North,Social,Bronze
+30,2023-06-07,Central,Organic,Gold
+31,2025-05-17,Central,Referral,Silver
+32,2023-12-06,Central,Referral,Bronze
+33,2024-01-26,West,Organic,Gold
+34,2024-05-09,South,Organic,Bronze
+35,2023-06-05,North,Email,Bronze
+36,2024-06-05,South,Paid Search,Silver
+37,2023-09-11,East,Referral,Silver
+38,2024-01-01,Central,Paid Search,Silver
+39,2025-04-28,East,Email,Silver
+40,2023-09-15,South,Paid Search,Gold
+41,2025-08-15,Central,Paid Search,Bronze
+42,2024-03-10,North,Paid Search,Bronze
+43,2024-11-18,North,Referral,Bronze
+44,2024-06-04,South,Referral,Bronze
+45,2024-10-25,West,Paid Search,Bronze
+46,2023-12-18,North,Organic,Silver
+47,2024-09-09,West,Email,Silver
+48,2025-10-24,North,Organic,Silver
+49,2023-10-31,South,Paid Search,Bronze
+50,2023-10-07,West,Paid Search,Bronze
+51,2023-11-12,West,Referral,Bronze
+52,2024-08-08,North,Organic,Bronze
+53,2024-02-19,West,Email,Gold
+54,2023-08-09,South,Email,Bronze
+55,2024-03-13,West,Social,Bronze
+56,2024-07-14,West,Paid Search,Bronze
+57,2023-11-10,Central,Referral,Bronze
+58,2023-09-21,North,Referral,Bronze
+59,2023-09-13,North,Referral,Bronze
+60,2023-12-07,Central,Organic,Bronze
+61,2024-10-20,North,Referral,Silver
+62,2023-04-12,Central,Organic,Bronze
+63,2024-10-07,Central,Social,Bronze
+64,2025-08-04,East,Paid Search,Gold
+65,2025-09-12,East,Email,Bronze
+66,2023-02-25,North,Email,Bronze
+67,2023-06-29,North,Referral,Silver
+68,2024-01-01,East,Organic,Bronze
+69,2024-04-12,South,Email,Silver
+70,2023-11-11,Central,Referral,Silver
+71,2024-01-24,North,Paid Search,Bronze
+72,2025-05-27,South,Social,Bronze
+73,2024-09-01,South,Social,Bronze
+74,2023-10-17,North,Email,Bronze
+75,2023-12-13,East,Paid Search,Silver
+76,2024-02-01,West,Referral,Silver
+77,2023-03-29,North,Organic,Silver
+78,2023-06-14,Central,Organic,Gold
+79,2024-09-24,South,Email,Silver
+80,2024-08-04,North,Social,Bronze
+81,2025-07-09,North,Social,Bronze
+82,2025-03-03,South,Paid Search,Silver
+83,2024-11-28,North,Paid Search,Silver
+84,2024-09-08,South,Social,Silver
+85,2023-04-27,West,Organic,Bronze
+86,2024-04-01,West,Social,Silver
+87,2024-04-22,North,Paid Search,Bronze
+88,2023-10-22,East,Social,Bronze
+89,2025-05-06,Central,Social,Silver
+90,2024-07-27,South,Referral,Gold
+91,2023-09-27,North,Referral,Gold
+92,2023-11-10,West,Referral,Bronze
+93,2024-12-01,Central,Paid Search,Gold
+94,2024-03-25,North,Referral,Bronze
+95,2025-03-04,South,Social,Gold
+96,2023-12-30,Central,Social,Bronze
+97,2024-09-01,Central,Social,Silver
+98,2024-09-02,East,Referral,Silver
+99,2025-04-10,West,Paid Search,Bronze
+100,2024-09-18,Central,Organic,Silver
+101,2024-11-29,Central,Referral,Bronze
+102,2024-08-02,West,Paid Search,Silver
+103,2023-06-12,North,Social,Bronze
+104,2024-11-06,East,Organic,Bronze
+105,2023-08-10,East,Paid Search,Silver
+106,2023-11-12,North,Paid Search,Silver
+107,2023-05-08,West,Email,Gold
+108,2023-09-28,West,Email,Gold
+109,2025-08-19,North,Organic,Bronze
+110,2024-03-09,Central,Email,Silver
+111,2023-12-29,West,Paid Search,Bronze
+112,2024-07-21,Central,Referral,Silver
+113,2024-03-08,Central,Referral,Bronze
+114,2024-06-25,South,Email,Bronze
+115,2023-08-23,East,Referral,Bronze
+116,2024-06-08,West,Organic,Bronze
+117,2024-06-07,East,Social,Silver
+118,2024-04-10,South,Paid Search,Gold
+119,2025-10-07,South,Organic,Bronze
+120,2025-01-21,West,Email,Bronze
+121,2024-07-02,Central,Organic,Bronze
+122,2024-07-17,West,Email,Silver
+123,2024-05-05,West,Email,Bronze
+124,2024-07-02,Central,Paid Search,Bronze
+125,2024-11-03,West,Organic,Bronze
+126,2024-12-19,West,Paid Search,Bronze
+127,2025-07-26,Central,Organic,Silver
+128,2024-10-01,North,Organic,Gold
+129,2025-02-07,South,Organic,Silver
+130,2024-02-19,West,Social,Bronze
+131,2024-03-31,West,Social,Bronze
+132,2023-05-25,Central,Organic,Silver
+133,2024-02-20,North,Organic,Gold
+134,2024-03-19,North,Referral,Silver
+135,2025-02-24,North,Referral,Bronze
+136,2025-04-23,East,Social,Gold
+137,2023-06-22,South,Social,Bronze
+138,2024-11-02,Central,Email,Bronze
+139,2023-07-22,North,Referral,Bronze
+140,2023-10-20,North,Social,Silver
+141,2023-07-01,Central,Organic,Silver
+142,2025-04-03,East,Organic,Bronze
+143,2023-07-23,West,Email,Bronze
+144,2025-04-10,West,Paid Search,Bronze
+145,2024-06-08,East,Referral,Bronze
+146,2024-08-08,West,Email,Silver
+147,2023-12-03,East,Paid Search,Silver
+148,2024-08-29,West,Paid Search,Silver
+149,2024-11-29,West,Social,Silver
+150,2024-01-21,West,Paid Search,Bronze
+151,2024-08-04,East,Referral,Bronze
+152,2025-03-04,North,Referral,Silver
+153,2024-07-23,West,Email,Gold
+154,2025-08-07,West,Email,Bronze
+155,2024-03-28,East,Paid Search,Bronze
+156,2024-07-08,Central,Social,Bronze
+157,2024-03-22,West,Referral,Bronze
+158,2024-04-15,East,Social,Bronze
+159,2024-05-16,East,Organic,Bronze
+160,2024-11-12,South,Paid Search,Silver
+161,2024-02-06,Central,Referral,Bronze
+162,2024-05-27,East,Paid Search,Bronze
+163,2023-08-14,Central,Paid Search,Bronze
+164,2025-06-23,East,Paid Search,Bronze
+165,2024-04-27,North,Organic,Silver
+166,2024-09-07,West,Social,Bronze
+167,2024-08-20,West,Organic,Bronze
+168,2024-10-25,North,Referral,Silver
+169,2024-05-08,South,Referral,Silver
+170,2024-07-30,North,Referral,Gold
+171,2024-10-27,Central,Paid Search,Silver
+172,2024-09-24,West,Social,Silver
+173,2024-04-03,Central,Referral,Silver
+174,2023-03-30,South,Paid Search,Bronze
+175,2024-04-29,South,Paid Search,Bronze
+176,2023-10-15,West,Email,Bronze
+177,2024-02-28,North,Paid Search,Silver
+178,2025-07-29,West,Organic,Bronze
+179,2025-05-20,Central,Paid Search,Silver
+180,2023-11-14,South,Social,Bronze
+181,2024-01-26,South,Social,Silver
+182,2024-01-05,West,Organic,Bronze
+183,2025-07-15,West,Social,Bronze
+184,2024-07-15,North,Referral,Bronze
+185,2024-04-19,Central,Social,Bronze
+186,2025-07-27,Central,Referral,Bronze
+187,2024-10-24,East,Referral,Gold
+188,2023-06-07,West,Referral,Bronze
+189,2024-02-13,Central,Email,Silver
+190,2023-07-27,West,Social,Silver
+191,2025-06-06,North,Paid Search,Bronze
+192,2024-06-01,East,Email,Bronze
+193,2023-05-02,West,Organic,Silver
+194,2023-11-15,West,Referral,Bronze
+195,2025-11-04,Central,Email,Silver
+196,2025-03-10,East,Referral,Bronze
+197,2024-05-12,North,Paid Search,Silver
+198,2024-08-15,West,Email,Bronze
+199,2024-10-28,South,Paid Search,Bronze
+200,2025-07-12,West,Organic,Bronze
+201,2025-02-18,North,Paid Search,Bronze
+202,2023-10-25,Central,Social,Bronze
+203,2024-08-24,South,Email,Bronze
+204,2023-12-31,Central,Referral,Bronze
+205,2024-01-03,East,Email,Silver
+206,2024-01-15,North,Social,Bronze
+207,2024-10-20,West,Paid Search,Silver
+208,2024-04-16,East,Referral,Bronze
+209,2024-09-30,East,Paid Search,Silver
+210,2025-04-08,West,Paid Search,Gold
+211,2023-07-19,East,Email,Silver
+212,2024-07-19,South,Email,Silver
+213,2025-03-26,Central,Social,Gold
+214,2023-08-31,Central,Email,Silver
+215,2024-12-12,South,Organic,Bronze
+216,2024-07-30,Central,Email,Bronze
+217,2025-06-06,Central,Email,Silver
+218,2024-06-28,Central,Organic,Gold
+219,2025-06-10,East,Paid Search,Silver
+220,2023-09-01,North,Email,Silver
+221,2023-08-30,North,Social,Bronze
+222,2024-08-05,East,Email,Silver
+223,2024-05-30,Central,Paid Search,Bronze
+224,2025-08-07,West,Referral,Bronze
+225,2024-12-09,South,Paid Search,Silver
+226,2024-12-06,East,Organic,Bronze
+227,2024-02-26,Central,Paid Search,Gold
+228,2025-03-01,East,Email,Bronze
+229,2024-03-17,South,Email,Silver
+230,2024-07-07,West,Referral,Silver
+231,2025-07-19,East,Organic,Bronze
+232,2024-03-09,East,Organic,Gold
+233,2023-03-06,Central,Email,Bronze
+234,2024-03-30,Central,Social,Silver
+235,2025-06-22,East,Paid Search,Bronze
+236,2024-12-06,North,Social,Silver
+237,2025-07-30,East,Paid Search,Silver
+238,2024-07-02,West,Paid Search,Bronze
+239,2024-04-08,Central,Referral,Bronze
+240,2024-06-28,West,Social,Gold
+241,2023-11-06,West,Organic,Silver
+242,2025-07-31,West,Referral,Bronze
+243,2023-06-27,East,Referral,Bronze
+244,2025-05-15,East,Referral,Bronze
+245,2024-02-24,North,Paid Search,Bronze
+246,2024-09-14,East,Referral,Bronze
+247,2025-09-10,West,Social,Bronze
+248,2024-03-25,North,Organic,Silver
+249,2023-08-20,North,Paid Search,Bronze
+250,2024-11-24,West,Social,Gold
+251,2024-11-29,Central,Email,Silver
+252,2023-06-01,West,Organic,Bronze
+253,2024-04-12,East,Organic,Silver
+254,2024-12-09,West,Paid Search,Silver
+255,2025-10-14,East,Referral,Silver
+256,2024-02-07,North,Email,Gold
+257,2025-02-07,North,Paid Search,Bronze
+258,2023-03-23,North,Social,Silver
+259,2025-05-29,South,Organic,Bronze
+260,2023-10-22,Central,Paid Search,Silver
+261,2024-08-05,South,Referral,Silver
+262,2024-02-29,Central,Social,Bronze
+263,2025-09-12,North,Paid Search,Silver
+264,2025-04-26,East,Organic,Bronze
+265,2024-04-13,West,Referral,Bronze
+266,2025-03-31,West,Social,Bronze
+267,2025-02-11,Central,Paid Search,Bronze
+268,2025-10-14,Central,Social,Gold
+269,2024-02-17,West,Email,Bronze
+270,2025-03-23,West,Organic,Bronze
+271,2025-04-03,South,Organic,Gold
+272,2024-11-25,Central,Referral,Bronze
+273,2025-02-20,Central,Social,Silver
+274,2024-05-11,North,Organic,Bronze
+275,2024-08-19,South,Email,Silver
+276,2024-11-03,East,Email,Bronze
+277,2023-03-31,East,Email,Bronze
+278,2024-09-10,South,Email,Bronze
+279,2024-02-22,West,Organic,Bronze
+280,2023-11-05,Central,Organic,Silver
+281,2024-10-15,East,Organic,Bronze
+282,2024-04-03,North,Social,Bronze
+283,2023-10-19,Central,Referral,Silver
+284,2024-06-06,South,Organic,Bronze
+285,2024-04-02,North,Social,Bronze
+286,2024-12-21,Central,Referral,Bronze
+287,2023-04-17,Central,Social,Silver
+288,2025-08-03,East,Social,Bronze
+289,2024-02-24,Central,Email,Bronze
+290,2024-09-26,North,Organic,Bronze
+291,2024-10-02,West,Email,Silver
+292,2024-05-10,East,Referral,Bronze
+293,2024-05-13,South,Referral,Bronze
+294,2024-08-25,West,Email,Bronze
+295,2024-07-17,East,Paid Search,Bronze
+296,2024-10-22,West,Organic,Silver
+297,2024-09-17,West,Referral,Bronze
+298,2024-07-21,West,Referral,Silver
+299,2024-07-23,South,Paid Search,Bronze
+300,2024-07-06,North,Organic,Silver
+301,2023-11-21,South,Email,Bronze
+302,2025-01-30,Central,Social,Bronze
+303,2023-01-30,West,Organic,Bronze
+304,2024-10-08,Central,Email,Bronze
+305,2024-10-19,West,Social,Bronze
+306,2024-11-18,South,Referral,Bronze
+307,2024-01-18,North,Email,Bronze
+308,2024-11-18,Central,Email,Silver
+309,2024-04-25,East,Paid Search,Bronze
+310,2023-12-24,Central,Organic,Bronze
+311,2024-09-15,East,Paid Search,Bronze
+312,2024-07-07,South,Paid Search,Bronze
+313,2024-10-09,North,Paid Search,Silver
+314,2024-07-03,West,Referral,Gold
+315,2025-04-13,Central,Referral,Silver
+316,2024-01-03,South,Email,Bronze
+317,2025-02-24,East,Social,Bronze
+318,2024-12-05,North,Social,Bronze
+319,2024-02-09,East,Social,Bronze
+320,2025-08-06,Central,Referral,Bronze
+321,2024-09-27,North,Email,Bronze
+322,2025-01-10,South,Social,Gold
+323,2023-09-21,North,Email,Silver
+324,2023-10-04,Central,Paid Search,Bronze
+325,2024-03-27,West,Referral,Bronze
+326,2024-10-18,East,Social,Bronze
+327,2023-11-12,Central,Organic,Bronze
+328,2024-01-12,North,Social,Silver
+329,2024-02-18,East,Social,Bronze
+330,2024-10-08,South,Social,Silver
+331,2023-06-20,East,Social,Bronze
+332,2024-11-17,West,Paid Search,Gold
+333,2024-10-01,Central,Email,Bronze
+334,2023-11-24,Central,Organic,Silver
+335,2024-10-31,East,Organic,Silver
+336,2024-05-07,East,Email,Bronze
+337,2024-03-29,North,Social,Bronze
+338,2025-04-13,Central,Referral,Silver
+339,2025-04-05,South,Referral,Bronze
+340,2024-04-12,Central,Paid Search,Bronze
+341,2025-02-02,East,Paid Search,Silver
+342,2023-12-11,West,Paid Search,Gold
+343,2024-11-18,South,Social,Bronze
+344,2024-06-08,West,Social,Silver
+345,2024-10-10,West,Paid Search,Silver
+346,2023-07-17,East,Organic,Silver
+347,2025-01-12,North,Referral,Silver
+348,2023-11-02,South,Social,Silver
+349,2023-09-11,West,Organic,Bronze
+350,2024-12-14,East,Organic,Gold
+351,2024-11-08,East,Paid Search,Bronze
+352,2024-12-08,South,Organic,Bronze
+353,2025-09-07,East,Paid Search,Bronze
+354,2024-12-03,South,Email,Bronze
+355,2024-03-20,North,Social,Bronze
+356,2025-04-30,Central,Referral,Bronze
+357,2023-09-21,South,Social,Bronze
+358,2024-11-03,Central,Email,Bronze
+359,2024-12-22,Central,Organic,Bronze
+360,2023-11-15,South,Social,Silver
+361,2024-02-17,South,Referral,Bronze
+362,2024-12-10,North,Referral,Bronze
+363,2025-05-19,Central,Referral,Gold
+364,2024-11-04,North,Email,Silver
+365,2025-09-20,West,Social,Silver
+366,2024-12-23,North,Social,Bronze
+367,2024-11-03,North,Referral,Bronze
+368,2023-11-28,North,Social,Silver
+369,2023-08-04,West,Email,Bronze
+370,2023-12-27,West,Organic,Silver
+371,2024-07-01,North,Social,Bronze
+372,2024-05-24,Central,Email,Gold
+373,2024-10-04,South,Social,Bronze
+374,2023-01-15,East,Social,Bronze
+375,2024-09-16,West,Email,Bronze
+376,2024-05-30,South,Email,Gold
+377,2024-12-09,East,Organic,Silver
+378,2025-02-04,Central,Paid Search,Silver
+379,2023-11-03,North,Social,Bronze
+380,2024-10-27,Central,Email,Silver
+381,2024-05-12,West,Organic,Bronze
+382,2025-03-25,West,Social,Silver
+383,2024-02-17,West,Social,Silver
+384,2024-11-08,South,Organic,Bronze
+385,2025-01-18,West,Organic,Bronze
+386,2025-06-24,East,Social,Bronze
+387,2023-04-19,Central,Paid Search,Bronze
+388,2024-07-10,West,Organic,Silver
+389,2024-04-14,West,Social,Bronze
+390,2023-12-21,North,Paid Search,Silver
+391,2025-01-12,North,Social,Bronze
+392,2024-04-06,South,Referral,Silver
+393,2023-11-15,North,Paid Search,Bronze
+394,2023-11-07,West,Organic,Silver
+395,2025-06-04,East,Organic,Silver
+396,2024-06-08,South,Paid Search,Bronze
+397,2023-12-01,North,Paid Search,Silver
+398,2025-01-19,North,Social,Silver
+399,2024-10-17,Central,Paid Search,Bronze
+400,2024-01-24,East,Email,Silver
+401,2024-05-02,Central,Email,Gold
+402,2023-05-27,South,Social,Silver
+403,2024-09-04,Central,Social,Silver
+404,2024-06-14,Central,Paid Search,Bronze
+405,2025-01-12,Central,Organic,Silver
+406,2023-09-14,East,Paid Search,Silver
+407,2023-08-21,East,Referral,Bronze
+408,2024-08-04,South,Referral,Gold
+409,2023-12-22,Central,Referral,Bronze
+410,2023-07-29,Central,Referral,Bronze
+411,2024-10-29,Central,Social,Bronze
+412,2023-04-30,North,Organic,Silver
+413,2024-09-19,East,Paid Search,Bronze
+414,2025-02-23,North,Email,Silver
+415,2024-01-18,East,Email,Gold
+416,2024-03-06,East,Email,Bronze
+417,2024-05-11,West,Email,Bronze
+418,2024-09-01,Central,Paid Search,Bronze
+419,2023-11-21,East,Email,Bronze
+420,2024-12-04,Central,Organic,Bronze
+421,2023-09-10,East,Email,Bronze
+422,2024-01-03,East,Email,Bronze
+423,2024-02-10,South,Social,Silver
+424,2023-11-13,South,Paid Search,Gold
+425,2024-08-03,West,Social,Bronze
+426,2024-12-22,Central,Email,Bronze
+427,2025-05-02,East,Organic,Gold
+428,2024-12-24,West,Social,Bronze
+429,2025-01-21,South,Social,Bronze
+430,2024-01-22,East,Organic,Silver
+431,2024-10-11,South,Social,Bronze
+432,2024-12-24,Central,Email,Bronze
+433,2025-05-10,Central,Organic,Silver
+434,2024-12-20,East,Social,Bronze
+435,2023-11-22,South,Referral,Bronze
+436,2023-05-31,North,Organic,Bronze
+437,2024-11-11,Central,Email,Bronze
+438,2023-09-03,East,Referral,Bronze
+439,2025-03-06,East,Referral,Bronze
+440,2024-10-12,West,Referral,Bronze
+441,2025-01-04,East,Organic,Bronze
+442,2024-01-18,North,Referral,Gold
+443,2024-09-14,Central,Paid Search,Bronze
+444,2024-07-12,South,Referral,Silver
+445,2024-03-13,South,Paid Search,Silver
+446,2023-04-30,South,Organic,Bronze
+447,2023-11-03,West,Paid Search,Bronze
+448,2024-08-18,West,Organic,Bronze
+449,2023-11-09,Central,Social,Silver
+450,2024-10-21,West,Social,Gold
+451,2024-11-06,East,Referral,Gold
+452,2024-10-29,East,Referral,Bronze
+453,2024-06-08,Central,Social,Bronze
+454,2024-05-23,South,Email,Bronze
+455,2025-01-30,East,Social,Bronze
+456,2024-07-29,West,Email,Bronze
+457,2023-04-30,East,Organic,Silver
+458,2023-03-22,East,Email,Bronze
+459,2024-04-18,South,Paid Search,Silver
+460,2025-03-13,East,Paid Search,Silver
+461,2024-08-09,South,Paid Search,Bronze
+462,2023-11-22,South,Organic,Bronze
+463,2024-11-10,North,Paid Search,Bronze
+464,2023-09-03,West,Email,Bronze
+465,2024-07-11,East,Social,Bronze
+466,2023-03-05,Central,Paid Search,Silver
+467,2023-02-03,South,Email,Bronze
+468,2023-11-09,West,Email,Gold
+469,2023-10-06,North,Organic,Bronze
+470,2023-06-16,East,Social,Bronze
+471,2024-08-16,Central,Email,Bronze
+472,2025-03-24,West,Social,Gold
+473,2024-10-08,South,Email,Bronze
+474,2023-07-08,North,Social,Silver
+475,2025-02-04,South,Paid Search,Silver
+476,2024-03-29,West,Referral,Silver
+477,2025-04-25,North,Paid Search,Bronze
+478,2024-03-28,South,Organic,Gold
+479,2024-12-03,East,Social,Bronze
+480,2024-08-04,North,Social,Bronze
+481,2023-09-10,North,Organic,Silver
+482,2024-11-30,Central,Social,Bronze
+483,2023-12-07,East,Referral,Silver
+484,2025-02-25,South,Email,Bronze
+485,2024-03-13,West,Referral,Silver
+486,2024-06-12,South,Paid Search,Gold
+487,2023-05-24,Central,Email,Silver
+488,2023-09-17,Central,Organic,Bronze
+489,2024-08-25,South,Referral,Bronze
+490,2024-09-08,Central,Email,Bronze
+491,2025-05-07,West,Organic,Bronze
+492,2023-07-13,West,Paid Search,Gold
+493,2024-12-10,North,Referral,Bronze
+494,2023-08-19,West,Social,Bronze
+495,2023-07-27,Central,Organic,Silver
+496,2025-06-25,North,Referral,Bronze
+497,2025-03-24,North,Social,Gold
+498,2023-04-21,West,Social,Bronze
+499,2024-09-21,West,Email,Gold
+500,2024-08-02,South,Social,Bronze
+501,2024-05-07,Central,Paid Search,Bronze
+502,2023-09-12,North,Social,Silver
+503,2024-07-08,West,Referral,Bronze
+504,2024-05-16,West,Social,Bronze
+505,2024-01-20,North,Email,Bronze
+506,2024-08-26,South,Organic,Silver
+507,2025-03-16,Central,Organic,Bronze
+508,2025-01-24,West,Paid Search,Bronze
+509,2023-02-06,South,Referral,Bronze
+510,2025-04-15,East,Referral,Gold
+511,2023-12-16,South,Social,Bronze
+512,2024-07-14,South,Email,Silver
+513,2025-06-23,Central,Paid Search,Bronze
+514,2024-12-17,West,Organic,Silver
+515,2024-12-24,West,Referral,Gold
+516,2024-07-24,South,Social,Bronze
+517,2024-06-13,West,Paid Search,Bronze
+518,2025-07-25,South,Email,Silver
+519,2024-05-15,West,Referral,Gold
+520,2024-02-20,East,Paid Search,Bronze
+521,2025-02-24,East,Organic,Bronze
+522,2023-11-17,East,Email,Bronze
+523,2023-04-08,North,Paid Search,Silver
+524,2025-01-22,Central,Paid Search,Silver
+525,2024-05-20,North,Paid Search,Bronze
+526,2023-04-17,West,Paid Search,Gold
+527,2023-08-03,West,Paid Search,Silver
+528,2023-09-15,West,Email,Bronze
+529,2024-05-12,East,Social,Bronze
+530,2024-08-11,North,Email,Bronze
+531,2024-02-15,East,Social,Silver
+532,2023-10-31,South,Organic,Bronze
+533,2024-10-21,West,Social,Bronze
+534,2024-03-08,West,Referral,Bronze
+535,2024-11-04,East,Social,Silver
+536,2025-02-11,West,Email,Silver
+537,2023-12-25,South,Referral,Bronze
+538,2025-01-15,North,Referral,Bronze
+539,2025-10-08,North,Organic,Bronze
+540,2023-10-07,North,Paid Search,Bronze
+541,2024-07-27,East,Organic,Bronze
+542,2024-10-17,West,Email,Silver
+543,2024-10-19,West,Organic,Bronze
+544,2023-10-05,Central,Social,Bronze
+545,2024-11-29,West,Paid Search,Bronze
+546,2025-05-02,South,Paid Search,Bronze
+547,2023-12-21,East,Social,Bronze
+548,2024-12-08,West,Email,Silver
+549,2023-08-29,East,Organic,Bronze
+550,2023-03-07,North,Email,Silver
+551,2024-07-24,North,Organic,Bronze
+552,2025-04-14,West,Social,Silver
+553,2025-05-07,North,Paid Search,Bronze
+554,2024-08-14,West,Social,Bronze
+555,2025-10-24,East,Referral,Bronze
+556,2024-06-16,East,Organic,Bronze
+557,2023-08-01,West,Organic,Gold
+558,2023-11-20,Central,Email,Bronze
+559,2024-03-04,West,Paid Search,Silver
+560,2023-04-04,Central,Social,Silver
+561,2024-01-15,North,Social,Bronze
+562,2024-10-22,West,Social,Silver
+563,2024-11-18,West,Paid Search,Bronze
+564,2024-09-07,South,Referral,Bronze
+565,2025-08-13,East,Paid Search,Silver
+566,2024-08-20,South,Email,Silver
+567,2023-07-18,West,Social,Silver
+568,2023-11-21,East,Email,Bronze
+569,2023-11-28,South,Organic,Bronze
+570,2024-12-07,Central,Referral,Bronze
+571,2024-03-19,East,Referral,Bronze
+572,2024-01-27,West,Organic,Bronze
+573,2023-09-11,Central,Paid Search,Bronze
+574,2025-09-07,West,Paid Search,Bronze
+575,2024-04-30,West,Paid Search,Bronze
+576,2024-03-01,West,Social,Bronze
+577,2024-11-26,East,Paid Search,Bronze
+578,2024-12-21,Central,Paid Search,Silver
+579,2024-08-30,North,Email,Bronze
+580,2024-03-13,East,Email,Bronze
+581,2024-10-02,South,Social,Bronze
+582,2023-08-04,West,Social,Bronze
+583,2024-05-03,East,Email,Bronze
+584,2023-08-02,East,Email,Gold
+585,2024-06-21,North,Referral,Bronze
+586,2023-09-28,Central,Organic,Bronze
+587,2025-05-04,South,Email,Gold
+588,2023-03-23,West,Email,Silver
+589,2024-04-02,East,Paid Search,Bronze
+590,2023-09-05,West,Referral,Silver
+591,2024-12-08,Central,Email,Bronze
+592,2025-06-18,Central,Referral,Bronze
+593,2024-03-09,South,Social,Silver
+594,2023-04-08,Central,Email,Bronze
+595,2024-09-28,North,Organic,Gold
+596,2025-02-13,Central,Referral,Bronze
+597,2023-10-25,West,Social,Bronze
+598,2024-10-27,Central,Referral,Bronze
+599,2025-04-27,North,Social,Bronze
+600,2024-03-16,South,Social,Bronze
+601,2023-12-10,Central,Email,Bronze
+602,2025-02-03,West,Social,Bronze
+603,2025-12-06,North,Organic,Bronze
+604,2023-05-26,South,Paid Search,Silver
+605,2023-09-04,East,Referral,Bronze
+606,2024-01-02,West,Paid Search,Bronze
+607,2024-04-16,West,Organic,Bronze
+608,2024-12-25,Central,Email,Silver
+609,2023-08-13,South,Social,Bronze
+610,2025-07-13,North,Referral,Silver
+611,2024-02-05,West,Organic,Bronze
+612,2024-10-17,East,Referral,Bronze
+613,2025-02-05,North,Social,Bronze
+614,2025-02-02,South,Social,Bronze
+615,2023-05-30,South,Social,Gold
+616,2023-11-25,South,Social,Bronze
+617,2024-05-16,West,Referral,Silver
+618,2024-08-25,South,Email,Bronze
+619,2024-11-01,South,Referral,Silver
+620,2023-12-28,South,Social,Bronze
+621,2023-04-13,East,Organic,Silver
+622,2024-10-21,Central,Referral,Bronze
+623,2025-05-07,West,Email,Silver
+624,2024-09-30,South,Organic,Silver
+625,2023-07-21,East,Organic,Bronze
+626,2024-01-21,South,Email,Bronze
+627,2024-04-22,Central,Referral,Bronze
+628,2024-08-04,Central,Social,Bronze
+629,2023-01-21,West,Referral,Bronze
+630,2023-09-10,South,Social,Bronze
+631,2025-03-20,East,Social,Silver
+632,2025-02-09,North,Paid Search,Silver
+633,2024-08-13,East,Referral,Bronze
+634,2025-06-30,South,Paid Search,Silver
+635,2025-07-07,East,Referral,Silver
+636,2023-09-20,East,Social,Bronze
+637,2025-01-25,North,Paid Search,Bronze
+638,2023-08-04,East,Paid Search,Gold
+639,2024-07-07,South,Social,Silver
+640,2024-10-30,West,Email,Silver
+641,2023-11-14,West,Email,Bronze
+642,2023-05-17,West,Referral,Bronze
+643,2024-01-23,West,Email,Silver
+644,2024-04-04,West,Social,Bronze
+645,2024-05-14,South,Email,Silver
+646,2024-01-22,East,Social,Silver
+647,2023-07-23,Central,Email,Bronze
+648,2023-03-07,North,Organic,Silver
+649,2023-05-27,North,Paid Search,Silver
+650,2025-03-14,South,Paid Search,Bronze
+651,2024-01-09,East,Organic,Gold
+652,2023-11-18,East,Paid Search,Silver
+653,2023-12-24,South,Email,Bronze
+654,2023-04-13,North,Paid Search,Silver
+655,2025-06-24,South,Referral,Bronze
+656,2024-01-05,East,Organic,Silver
+657,2025-05-09,South,Email,Gold
+658,2023-09-18,North,Organic,Bronze
+659,2023-12-19,West,Paid Search,Bronze
+660,2023-06-15,North,Referral,Silver
+661,2024-12-19,South,Email,Bronze
+662,2025-06-18,South,Email,Bronze
+663,2023-12-28,North,Organic,Silver
+664,2025-06-24,West,Social,Bronze
+665,2023-12-14,South,Social,Gold
+666,2025-03-15,Central,Referral,Silver
+667,2025-07-16,North,Social,Silver
+668,2024-07-30,South,Email,Bronze
+669,2024-08-06,West,Email,Bronze
+670,2025-02-02,Central,Organic,Bronze
+671,2024-12-29,East,Paid Search,Bronze
+672,2024-05-19,East,Referral,Bronze
+673,2024-04-02,North,Organic,Silver
+674,2024-09-18,South,Organic,Bronze
+675,2024-11-11,East,Referral,Gold
+676,2025-05-17,West,Organic,Silver
+677,2024-12-21,South,Social,Silver
+678,2025-04-28,South,Paid Search,Bronze
+679,2025-02-04,North,Social,Bronze
+680,2023-08-25,North,Paid Search,Silver
+681,2023-09-19,West,Referral,Bronze
+682,2025-06-08,South,Organic,Silver
+683,2025-10-10,North,Paid Search,Bronze
+684,2024-12-24,Central,Social,Bronze
+685,2024-07-30,North,Organic,Bronze
+686,2024-02-29,Central,Organic,Bronze
+687,2024-12-13,North,Email,Bronze
+688,2023-08-26,West,Referral,Bronze
+689,2024-06-30,North,Referral,Bronze
+690,2024-06-23,Central,Organic,Silver
+691,2024-09-01,North,Email,Bronze
+692,2024-04-17,North,Referral,Bronze
+693,2024-11-02,West,Paid Search,Silver
+694,2024-04-24,East,Organic,Bronze
+695,2025-03-29,North,Paid Search,Bronze
+696,2023-05-29,West,Organic,Bronze
+697,2024-06-23,East,Organic,Silver
+698,2025-01-08,South,Social,Bronze
+699,2025-04-27,South,Email,Bronze
+700,2023-11-10,Central,Paid Search,Bronze
+701,2023-06-30,South,Referral,Bronze
+702,2023-01-20,East,Organic,Bronze
+703,2024-05-02,North,Paid Search,Silver
+704,2024-11-04,West,Organic,Bronze
+705,2025-10-18,East,Organic,Gold
+706,2025-02-18,West,Social,Bronze
+707,2023-03-11,Central,Organic,Bronze
+708,2024-03-18,North,Referral,Bronze
+709,2025-04-01,South,Paid Search,Bronze
+710,2024-08-29,East,Social,Bronze
+711,2023-11-19,South,Paid Search,Bronze
+712,2023-06-27,South,Organic,Silver
+713,2024-03-24,West,Organic,Bronze
+714,2023-07-03,West,Social,Bronze
+715,2024-02-01,South,Social,Bronze
+716,2024-09-18,North,Paid Search,Silver
+717,2023-12-16,North,Paid Search,Silver
+718,2024-11-19,North,Social,Gold
+719,2023-11-04,West,Email,Bronze
+720,2023-12-06,North,Email,Bronze
+721,2024-02-23,North,Organic,Bronze
+722,2024-01-21,South,Email,Silver
+723,2024-12-04,North,Referral,Bronze
+724,2023-12-16,North,Paid Search,Bronze
+725,2023-09-27,North,Social,Gold
+726,2023-06-30,South,Referral,Bronze
+727,2024-02-04,West,Organic,Bronze
+728,2023-11-20,East,Paid Search,Bronze
+729,2024-05-26,West,Paid Search,Gold
+730,2024-11-10,South,Social,Bronze
+731,2024-07-28,North,Organic,Bronze
+732,2024-12-25,South,Referral,Bronze
+733,2023-04-17,West,Social,Bronze
+734,2024-04-06,East,Referral,Bronze
+735,2024-03-19,South,Organic,Bronze
+736,2023-10-11,East,Organic,Bronze
+737,2024-10-28,East,Referral,Silver
+738,2024-01-22,South,Paid Search,Gold
+739,2023-02-15,South,Referral,Bronze
+740,2024-06-14,South,Paid Search,Silver
+741,2025-07-06,East,Referral,Bronze
+742,2024-01-03,Central,Referral,Bronze
+743,2025-02-12,Central,Social,Bronze
+744,2024-03-14,North,Paid Search,Bronze
+745,2025-06-13,West,Organic,Silver
+746,2023-09-15,South,Social,Bronze
+747,2023-09-18,North,Paid Search,Silver
+748,2024-02-11,Central,Social,Bronze
+749,2025-06-14,West,Referral,Gold
+750,2024-06-25,South,Paid Search,Bronze
+751,2025-03-07,West,Social,Silver
+752,2025-02-27,Central,Social,Bronze
+753,2023-09-01,West,Social,Bronze
+754,2023-12-12,South,Organic,Silver
+755,2024-04-17,Central,Organic,Gold
+756,2025-04-09,South,Referral,Bronze
+757,2023-09-13,East,Organic,Bronze
+758,2024-01-09,North,Social,Bronze
+759,2024-03-20,South,Organic,Bronze
+760,2023-11-08,North,Email,Bronze
+761,2023-11-18,West,Email,Bronze
+762,2025-01-15,West,Organic,Gold
+763,2025-01-06,South,Paid Search,Silver
+764,2024-10-11,North,Social,Bronze
+765,2024-01-23,East,Paid Search,Bronze
+766,2023-12-26,Central,Organic,Gold
+767,2024-06-29,North,Email,Bronze
+768,2025-06-21,West,Paid Search,Gold
+769,2024-02-11,South,Email,Bronze
+770,2024-07-03,East,Social,Silver
+771,2024-01-02,West,Referral,Bronze
+772,2023-09-29,North,Social,Bronze
+773,2024-09-14,Central,Email,Bronze
+774,2024-07-17,South,Social,Bronze
+775,2023-08-30,East,Email,Gold
+776,2023-10-26,North,Referral,Bronze
+777,2024-07-20,East,Paid Search,Bronze
+778,2024-11-12,West,Social,Bronze
+779,2025-03-16,North,Paid Search,Bronze
+780,2023-05-04,North,Social,Silver
+781,2025-01-27,South,Referral,Silver
+782,2024-12-03,West,Referral,Bronze
+783,2024-12-09,South,Email,Silver
+784,2023-07-18,Central,Referral,Bronze
+785,2025-02-05,Central,Paid Search,Gold
+786,2024-03-13,South,Paid Search,Bronze
+787,2024-02-01,North,Email,Gold
+788,2024-04-06,South,Paid Search,Bronze
+789,2024-07-14,North,Organic,Silver
+790,2024-12-28,East,Social,Bronze
+791,2025-12-12,Central,Referral,Bronze
+792,2023-09-24,West,Paid Search,Bronze
+793,2024-10-22,North,Organic,Bronze
+794,2024-08-29,Central,Social,Bronze
+795,2024-09-14,West,Referral,Silver
+796,2024-06-06,East,Email,Silver
+797,2025-01-21,West,Organic,Bronze
+798,2025-06-22,South,Organic,Bronze
+799,2024-09-01,North,Social,Silver
+800,2024-06-12,East,Email,Silver
