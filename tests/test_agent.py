@@ -146,6 +146,18 @@ def test_max_tokens_mid_tool_call_does_not_run_the_tool(make_agent):
     assert agent.store.handles() == []
 
 
+def test_missing_credentials_give_a_clear_message(make_agent):
+    agent = make_agent()
+
+    def no_credentials(**_):
+        raise TypeError("Could not resolve authentication method. Expected one of api_key, auth_token...")
+
+    agent.client.create = no_credentials
+    done = list(agent.ask("q"))[-1]
+    assert done.stop_reason == "api_error"
+    assert "ant auth login" in done.error and "ANTHROPIC_API_KEY" in done.error
+
+
 def test_pause_turn_resumes(make_agent):
     agent = make_agent(response(text("working"), stop_reason="pause_turn"), response(text("answer")))
     done = list(agent.ask("q"))[-1]

@@ -29,6 +29,7 @@ DEFAULT_EFFORT = "medium"
 EFFORT_LEVELS = ["low", "medium", "high", "xhigh", "max"]
 MAX_TOKENS = 16_000
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+NO_CREDENTIALS = "No valid Anthropic credentials. Run `ant auth login` or set ANTHROPIC_API_KEY, then ask again."
 
 
 # -- events yielded to the caller -------------------------------------------- #
@@ -151,14 +152,6 @@ class AnalystAgent:
                 break
             except anthropic.AnthropicError as exc:
                 stop_reason, error = "api_error", f"{type(exc).__name__}: {exc}"
-                break
-            except TypeError as exc:
-                # The SDK raises a plain TypeError when it finds no credentials at all.
-                if "authentication" not in str(exc).lower():
-                    raise
-                stop_reason, error = "api_error", (
-                    "No Anthropic credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY, then retry."
-                )
                 break
 
             _add_usage(usage, getattr(response, "usage", None))
