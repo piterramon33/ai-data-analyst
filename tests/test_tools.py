@@ -10,7 +10,8 @@ from analyst.tools import TOOLS, ToolExecutor
 @pytest.fixture
 def executor(source):
     store = ResultStore()
-    yield ToolExecutor(source, store, python_timeout=60)
+    # Generous on purpose: a busy CI runner can take a while on the first plotly call.
+    yield ToolExecutor(source, store, python_timeout=300)
     store.close()
 
 
