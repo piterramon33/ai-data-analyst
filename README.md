@@ -7,7 +7,44 @@ Upload CSV files or connect a database, then ask things like *"Which product
 category has the highest return rate?"* or *"Is revenue growing faster on
 weekends?"*
 
-<!-- Add a screenshot or GIF here: docs/demo.gif -->
+## Example run
+
+A real run against the bundled sample data (`python -m analyst.cli "..."`), lightly trimmed:
+
+> **Which product category brings in the most revenue, and how has monthly revenue trended? Show a chart.**
+
+The agent took seven steps on its own. It first checked what the data means, then computed, then charted:
+
+| Step | Tool | What it did |
+|---|---|---|
+| 1 | `run_sql` | Counted orders by status and found the date range |
+| 2 | `run_sql` | Inspected discount, returned and price columns |
+| 3 | `run_sql` | Revenue by category for completed orders, net of discounts and returns |
+| 4 | `run_sql` | Monthly net revenue |
+| 5 | `run_python` | Yearly totals, year-over-year growth and category shares with pandas |
+| 6 | `create_chart` | Line chart of the monthly trend |
+| 7 | `create_chart` | Bar chart of revenue by category |
+
+One of the queries it wrote:
+
+```sql
+SELECT COALESCE(p.category,'(unmatched)') category,
+ SUM(oi.quantity*oi.unit_price*(1-oi.discount)) gross_rev,
+ SUM(CASE WHEN oi.returned=0 THEN oi.quantity*oi.unit_price*(1-oi.discount) ELSE 0 END) net_rev,
+ COUNT(*) items
+FROM order_items oi JOIN orders o USING(order_id) LEFT JOIN products p USING(product_id)
+WHERE o.status='completed' GROUP BY 1 ORDER BY net_rev DESC
+```
+
+And the start of its answer:
+
+> Electronics brings in the most revenue by a wide margin: about **$1.34M in net revenue, roughly 59% of the total**. Sports is next at $393K (17%), then Home & Kitchen at $260K (11%) [...]
+>
+> **Year over year:** net revenue rose from about **$795K in 2024 to $1.48M in 2025**, up 86%. November and December are by far the biggest months in both years. [...]
+>
+> **How I counted revenue:** quantity × unit price × (1 − discount), **completed** orders only (leaving out 391 cancelled and 131 pending), **excluding returned items**.
+
+<!-- Add a screenshot or GIF of the Streamlit UI here: docs/demo.gif -->
 
 ## What it demonstrates
 
