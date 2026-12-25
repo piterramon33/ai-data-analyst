@@ -44,7 +44,9 @@ And the start of its answer:
 >
 > **How I counted revenue:** quantity × unit price × (1 − discount), **completed** orders only (leaving out 391 cancelled and 131 pending), **excluding returned items**.
 
-<!-- Add a screenshot or GIF of the Streamlit UI here: docs/demo.gif -->
+The same thing in the web UI, answering one of the built-in example questions:
+
+![The Streamlit app answering "How has monthly revenue changed over time?" with a written answer and a line chart](docs/demo.png)
 
 ## What it demonstrates
 
