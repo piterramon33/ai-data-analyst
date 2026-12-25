@@ -22,7 +22,7 @@ import anthropic
 from .datasource import DataSource, schema_text
 from .prompts import build_system
 from .store import ResultStore
-from .tools import TOOLS, ToolExecutor, ToolOutcome
+from .tools import ToolExecutor, ToolOutcome, tool_definitions
 
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_EFFORT = "medium"
@@ -80,10 +80,14 @@ class AnalystAgent:
         effort: str | None = None,
         max_steps: int = 15,
         use_fallbacks: bool | None = None,
+        allow_python: bool = True,
     ) -> None:
         self.source = source
         self.store = ResultStore()
-        self.executor = ToolExecutor(source, self.store)
+        # allow_python=False removes the code-execution tool entirely. A public
+        # deployment needs that: generated code runs on the host, next to its secrets.
+        self.tools = tool_definitions(allow_python)
+        self.executor = ToolExecutor(source, self.store, allow_python=allow_python)
         # Anthropic() reads credentials from the environment (ANTHROPIC_API_KEY
         # or an `ant auth login` profile). Tests pass a scripted fake instead.
         self.client = client or anthropic.Anthropic()
@@ -95,7 +99,7 @@ class AnalystAgent:
         self.use_fallbacks = use_fallbacks
         # Built once per data source so the prompt prefix stays byte-identical
         # between requests, which is what lets prompt caching work.
-        self.system = build_system(schema_text(source))
+        self.system = build_system(schema_text(source), allow_python=allow_python)
         # Append-only. Assistant turns are stored exactly as returned (including
         # thinking blocks); the API needs them back unchanged.
         self.messages: list[dict[str, Any]] = []
@@ -105,7 +109,7 @@ class AnalystAgent:
             "model": self.model,
             "max_tokens": MAX_TOKENS,
             "system": self.system,
-            "tools": TOOLS,
+            "tools": self.tools,
             "messages": self.messages,
             "output_config": {"effort": self.effort},
             # Cache the growing prefix: each loop iteration re-sends the history.

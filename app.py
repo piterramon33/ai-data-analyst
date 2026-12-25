@@ -23,8 +23,10 @@ from analyst.agent import (
     ToolResultEvent,
 )
 from analyst.datasource import DuckDBSource, QueryError, SQLAlchemySource, safe_identifier
+from analyst.demo import DailyBudget, DemoSettings
 
 load_dotenv()
+DEMO = DemoSettings.from_env()  # public-demo lockdown, off unless ANALYST_DEMO=1
 
 SAMPLE_DIR = Path(__file__).parent / "data" / "sample"
 EXAMPLES = [
@@ -42,6 +44,33 @@ state.setdefault("agent", None)
 state.setdefault("turns", [])
 state.setdefault("model", DEFAULT_MODEL)
 state.setdefault("effort", DEFAULT_EFFORT)
+state.setdefault("asked", 0)  # questions this browser session has asked (demo limit)
+
+
+@st.cache_resource
+def daily_budget() -> DailyBudget:
+    """One counter shared by every visitor of this server process."""
+    return DailyBudget(DEMO.daily_limit)
+
+
+def load_sample() -> None:
+    files = {p.stem: p for p in sorted(SAMPLE_DIR.glob("*.csv"))}
+    set_source(DuckDBSource.from_files(files, label="Sample e-commerce data"))
+
+
+def demo_refusal(question: str) -> str | None:
+    """Why the public demo will not run this question, or None if it may run."""
+    if len(question) > DEMO.max_question_chars:
+        return f"Questions in this demo are limited to {DEMO.max_question_chars} characters."
+    if state.asked >= DEMO.session_limit:
+        return (
+            f"This demo allows {DEMO.session_limit} questions per visit. "
+            "Clone the repository to run it with your own key and data."
+        )
+    if not daily_budget().try_spend():
+        return "The demo has used up today's question budget. Please come back tomorrow."
+    state.asked += 1
+    return None
 
 
 # -- data source handling ----------------------------------------------------- #
@@ -81,13 +110,20 @@ def sidebar() -> None:
         st.caption("Ask questions about your data in plain English.")
 
         st.subheader("Data")
-        kind = st.radio("Source", ["Sample data", "Upload files", "Database"], label_visibility="collapsed")
+        if DEMO.enabled:
+            # No uploads or database connections on a public server.
+            kind = "Sample data"
+            st.info("Public demo: sample data only. Clone the repository to use your own files or database.")
+        else:
+            kind = st.radio("Source", ["Sample data", "Upload files", "Database"], label_visibility="collapsed")
         try:
             if kind == "Sample data":
                 st.caption("A synthetic online shop: customers, products, orders and order items.")
-                if st.button("Load sample data"):
-                    files = {p.stem: p for p in sorted(SAMPLE_DIR.glob("*.csv"))}
-                    set_source(DuckDBSource.from_files(files, label="Sample e-commerce data"))
+                if DEMO.enabled:
+                    if state.source is None:
+                        load_sample()
+                elif st.button("Load sample data"):
+                    load_sample()
             elif kind == "Upload files":
                 uploads = st.file_uploader("CSV or Parquet", type=["csv", "parquet"], accept_multiple_files=True)
                 if uploads and st.button("Load files"):
@@ -120,12 +156,18 @@ def sidebar() -> None:
                     )
 
         st.subheader("Model")
-        model = st.text_input("Model ID", value=state.model)
-        effort = st.select_slider("Effort", options=EFFORT_LEVELS, value=state.effort)
-        if (model, effort) != (state.model, state.effort):
-            state.model, state.effort = model, effort
-            if state.agent is not None:
-                state.agent.model, state.agent.effort = model, effort
+        if DEMO.enabled:
+            # Fixed, so a visitor cannot switch to a costlier model or effort level.
+            st.caption(f"{state.model} at {state.effort} effort")
+            left = min(DEMO.session_limit - state.asked, daily_budget().remaining())
+            st.caption(f"Questions left in this visit: {max(0, left)}")
+        else:
+            model = st.text_input("Model ID", value=state.model)
+            effort = st.select_slider("Effort", options=EFFORT_LEVELS, value=state.effort)
+            if (model, effort) != (state.model, state.effort):
+                state.model, state.effort = model, effort
+                if state.agent is not None:
+                    state.agent.model, state.agent.effort = model, effort
         if state.turns and st.button("New conversation"):
             reset_conversation()
             st.rerun()
@@ -187,7 +229,16 @@ def run_turn(question: str) -> None:
     with st.chat_message("assistant"), st.status("Thinking...", expanded=True) as status:
         try:
             if state.agent is None:
-                state.agent = AnalystAgent(state.source, model=state.model, effort=state.effort)
+                if DEMO.enabled:
+                    state.agent = AnalystAgent(
+                        state.source,
+                        model=state.model,
+                        effort=state.effort,
+                        max_steps=DEMO.max_steps,
+                        allow_python=False,
+                    )
+                else:
+                    state.agent = AnalystAgent(state.source, model=state.model, effort=state.effort)
             for event in state.agent.ask(question):
                 if isinstance(event, ToolCallEvent):
                     label = TOOL_LABELS.get(event.name, event.name)
@@ -228,13 +279,14 @@ if state.source is None:
     )
     st.stop()
 
-with st.expander("Run SQL yourself"):
-    manual_sql = st.text_area("SQL", placeholder="SELECT * FROM orders LIMIT 10", label_visibility="collapsed")
-    if st.button("Run query") and manual_sql.strip():
-        try:
-            st.dataframe(state.source.run_sql(manual_sql, max_rows=1000).df, hide_index=True)
-        except QueryError as exc:
-            st.error(str(exc))
+if not DEMO.enabled:  # free-form SQL is an easy way to tie up a shared server
+    with st.expander("Run SQL yourself"):
+        manual_sql = st.text_area("SQL", placeholder="SELECT * FROM orders LIMIT 10", label_visibility="collapsed")
+        if st.button("Run query") and manual_sql.strip():
+            try:
+                st.dataframe(state.source.run_sql(manual_sql, max_rows=1000).df, hide_index=True)
+            except QueryError as exc:
+                st.error(str(exc))
 
 for i, turn in enumerate(state.turns):
     render_turn(turn, i)
@@ -246,4 +298,8 @@ if not state.turns and not question:
         if col.button(example):
             question = example
 if question:
-    run_turn(question)
+    refusal = demo_refusal(question) if DEMO.enabled else None
+    if refusal:
+        st.warning(refusal)
+    else:
+        run_turn(question)
