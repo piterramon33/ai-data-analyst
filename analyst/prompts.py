@@ -34,9 +34,25 @@ to the user for anyone who wants the detail.
 """
 
 
-def build_system(schema: str) -> list[dict]:
+_PYTHON_BULLET = """\
+- run_python runs pandas/numpy/plotly code with every handle preloaded as a DataFrame. \
+Use it for statistics and anything SQL expresses poorly.
+"""
+_SQL_THEN_PYTHON = "- Push filtering, joins and aggregation into SQL; keep Python for the analysis on top.\n"
+_SQL_ONLY = "- Do the whole analysis in SQL: filtering, joins, aggregation and any statistics you need.\n"
+_VISIBLE_WORK = "the SQL and code are already visible"
+
+
+def build_system(schema: str, allow_python: bool = True) -> list[dict]:
     """System blocks: fixed instructions first, then the schema for this dataset."""
+    prompt = SYSTEM_PROMPT
+    if not allow_python:
+        swaps = ((_PYTHON_BULLET, ""), (_SQL_THEN_PYTHON, _SQL_ONLY), (_VISIBLE_WORK, "the SQL is already visible"))
+        for old, new in swaps:
+            if old not in prompt:
+                raise ValueError("SYSTEM_PROMPT changed; update the no-Python variant in prompts.py")
+            prompt = prompt.replace(old, new)
     return [
-        {"type": "text", "text": SYSTEM_PROMPT},
+        {"type": "text", "text": prompt},
         {"type": "text", "text": f"<data_schema>\n{schema}\n</data_schema>"},
     ]

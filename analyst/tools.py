@@ -92,6 +92,26 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
+def tool_definitions(allow_python: bool = True) -> list[dict[str, Any]]:
+    """The tools to offer the model. Without Python, the chart tool stops pointing at it."""
+    if allow_python:
+        return TOOLS
+    tools = []
+    for tool in TOOLS:
+        if tool["name"] == "run_python":
+            continue
+        if tool["name"] == "create_chart":
+            tool = {
+                **tool,
+                "description": (
+                    "Draw a standard chart from a stored table handle. The data should already be "
+                    "aggregated to what you want plotted."
+                ),
+            }
+        tools.append(tool)
+    return tools
+
+
 @dataclass
 class ToolOutcome:
     content: str
@@ -100,12 +120,18 @@ class ToolOutcome:
 
 
 class ToolExecutor:
-    def __init__(self, source: DataSource, store: ResultStore, python_timeout: int = 30) -> None:
+    def __init__(
+        self, source: DataSource, store: ResultStore, python_timeout: int = 30, allow_python: bool = True
+    ) -> None:
         self.source = source
         self.store = store
         self.python_timeout = python_timeout
+        self.allow_python = allow_python
 
     def execute(self, name: str, args: dict[str, Any]) -> ToolOutcome:
+        if name == "run_python" and not self.allow_python:
+            # Not offered to the model in this mode; refuse even if it asks anyway.
+            return ToolOutcome("run_python is not available here. Use run_sql and create_chart.", is_error=True)
         handler = getattr(self, f"_{name}", None)
         if handler is None:
             return ToolOutcome(f"Unknown tool: {name}", is_error=True)
