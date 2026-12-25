@@ -189,3 +189,7 @@ scripts/make_sample_data.py
 data/sample/            Synthetic CSVs
 tests/
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
