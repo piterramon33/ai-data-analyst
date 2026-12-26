@@ -7,6 +7,8 @@ Upload CSV files or connect a database, then ask things like *"Which product
 category has the highest return rate?"* or *"Is revenue growing faster on
 weekends?"*
 
+![The app answering "Which product category has the highest return rate?": it runs SQL, writes the answer, draws a bar chart and shows the queries it used](docs/demo.gif)
+
 ## Example run
 
 A real run against the bundled sample data (`python -m analyst.cli "..."`), lightly trimmed:
