@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 from pathlib import Path
@@ -26,6 +27,23 @@ from analyst.datasource import DuckDBSource, QueryError, SQLAlchemySource, safe_
 from analyst.demo import DailyBudget, DemoSettings
 
 load_dotenv()
+
+
+def secrets_to_env() -> None:
+    """Copy hosted secrets (Streamlit's secrets store) into the environment.
+
+    The Anthropic client and the settings below read environment variables. A
+    host that keeps secrets in st.secrets would otherwise leave them unseen.
+    """
+    try:
+        items = {k: v for k, v in st.secrets.items() if k == "ANTHROPIC_API_KEY" or k.startswith("ANALYST_")}
+    except Exception:  # no secrets file: the normal case on a developer machine
+        return
+    for key, value in items.items():
+        os.environ.setdefault(key, str(value))
+
+
+secrets_to_env()
 DEMO = DemoSettings.from_env()  # public-demo lockdown, off unless ANALYST_DEMO=1
 
 SAMPLE_DIR = Path(__file__).parent / "data" / "sample"
