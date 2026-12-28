@@ -236,8 +236,9 @@ uv run pytest
 ```
 
 The tests need no API key. They cover the SQL guard rails, the Python runner,
-each tool, and the agent loop (tool results matched by id, parallel calls,
-errors, step limit, refusals, truncated responses).
+each tool, the agent loop (tool results matched by id, parallel calls,
+errors, step limit, refusals, truncated responses), the public-demo lockdown,
+and the evaluation harness (the grader and every reference query).
 
 ## Limits you should know about
 
