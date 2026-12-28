@@ -9,7 +9,16 @@ from test_agent import FakeClient, response, text, tool_use
 
 from evals.cases import CASES
 from evals.grader import extract_numbers, first_mentioned, number_in_text
-from evals.run import build_report, cost_usd, expected_for, grade, load_results, run_case, sample_source
+from evals.run import (
+    build_report,
+    cost_usd,
+    count_attempts,
+    expected_for,
+    grade,
+    load_results,
+    run_case,
+    sample_source,
+)
 
 
 @pytest.fixture(scope="module")
@@ -110,4 +119,8 @@ def test_results_file_keeps_the_latest_record_and_reports_it(tmp_path):
 
     report = build_report(list(saved.values()))
     assert "1 of 1 (100%)" in report and "run_sql x2, create_chart x1" in report and "$6.00 total" in report
+    assert "earlier attempts" not in report
+    # The file held two attempts at one question: the report says one was repeated.
+    assert count_attempts(path) == 2
+    assert "1 earlier attempts ended in an error" in build_report(list(saved.values()), count_attempts(path))
     assert "No results yet" in build_report([])
