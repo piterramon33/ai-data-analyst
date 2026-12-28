@@ -7,7 +7,9 @@
 This calls the real model, so it needs credentials and costs money. Each
 question gets a fresh agent, so one answer cannot leak into the next. Results
 are appended to a JSONL file as they finish; a rerun skips questions that
-already have a result, so an interrupted run can be resumed.
+already have a result, so an interrupted run can be resumed. A question is
+asked again only if its last attempt failed to reach the API, never because the
+agent got it wrong or gave up.
 """
 
 from __future__ import annotations
@@ -101,6 +103,16 @@ def load_results(path: Path) -> dict[str, dict[str, Any]]:
                 record = json.loads(line)
                 records[record["id"]] = record
     return records
+
+
+def pending(cases: list[Case], done: dict[str, dict[str, Any]]) -> list[Case]:
+    """Cases still to run: those with no result, or whose last attempt never reached the model.
+
+    Only API failures (no connection, rate limit, bad credentials) are asked
+    again. A step limit, a refusal or a truncated answer is the agent failing
+    the question, and repeating those until one passes would inflate the score.
+    """
+    return [c for c in cases if c.id not in done or done[c.id]["stop_reason"] == "api_error"]
 
 
 def cost_usd(record: dict[str, Any]) -> float | None:
@@ -203,7 +215,7 @@ def main() -> None:
 
     cases = [c for c in CASES if not args.only or c.id in args.only]
     done = load_results(args.results)
-    todo = [c for c in cases if c.id not in done or done[c.id]["error"] is not None]
+    todo = pending(cases, done)
 
     if todo and not args.report_only:
         args.results.parent.mkdir(parents=True, exist_ok=True)

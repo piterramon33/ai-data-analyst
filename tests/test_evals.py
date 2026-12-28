@@ -16,6 +16,7 @@ from evals.run import (
     expected_for,
     grade,
     load_results,
+    pending,
     run_case,
     sample_source,
 )
@@ -96,6 +97,17 @@ def test_run_case_scores_a_scripted_agent():
     assert right["usage"]["input_tokens"] == 20 and right["model"] == "claude-opus-5-5"
     wrong = run_case(case, client=scripted(f"There are {truth + 1:,} completed orders."))
     assert not wrong["correct"]
+
+
+def test_only_api_failures_are_asked_again():
+    cases = CASES[:4]
+    done = {
+        cases[0].id: {"stop_reason": "end_turn", "error": None},
+        cases[1].id: {"stop_reason": "api_error", "error": "Could not reach the Anthropic API."},
+        # The agent giving up is a real failure: it stays in the score and is not re-rolled.
+        cases[2].id: {"stop_reason": "step_limit", "error": "Stopped after 15 steps without a final answer."},
+    }
+    assert [c.id for c in pending(cases, done)] == [cases[1].id, cases[3].id]
 
 
 def test_results_file_keeps_the_latest_record_and_reports_it(tmp_path):
