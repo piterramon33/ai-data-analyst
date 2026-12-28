@@ -59,6 +59,7 @@ The same thing in the web UI, answering one of the built-in example questions:
 | **Code execution** - model-written Python run in an isolated subprocess | [`analyst/sandbox.py`](analyst/sandbox.py) |
 | **Data analysis** - SQL over DuckDB / SQLite / Postgres, pandas, Plotly | [`analyst/datasource.py`](analyst/datasource.py) |
 | **Testing an LLM app without an LLM** - the loop is driven by a scripted fake client | [`tests/test_agent.py`](tests/test_agent.py) |
+| **Evaluating an agent** - 25 questions with known answers, graded without a model | [`evals/`](evals/) |
 
 ## How it works
 
@@ -187,6 +188,47 @@ ANALYST_DEMO = "1"
 
 Dependencies install from `uv.lock` automatically.
 
+## Evaluation
+
+Tests show the loop works. They do not show the agent gets the right answer, so
+there is a separate evaluation: 25 questions about the sample data, each with a
+known answer.
+
+| Measure | Result |
+|---|---|
+| Questions answered correctly | 25 of 25 |
+| Model calls per question (average) | 3.0 |
+| Estimated cost per question | $0.03 ($0.80 for all 25) |
+
+Model `claude-opus-5-5` at `medium` effort, one run per question. Per-question
+results are in [`evals/RESULTS.md`](evals/RESULTS.md).
+
+How it works:
+
+- **The right answers come from the data.** Each question carries a reference
+  SQL query, run against `data/sample` when the evaluation starts. No expected
+  value is typed in by hand.
+- **Each question pins its definitions**, such as which orders count and what
+  revenue means. Otherwise a case would measure which reading of an ambiguous
+  question the model picked.
+- **Grading uses no model.** A numeric answer must state the expected number,
+  exactly for counts and within 1% otherwise. A ranking answer must name the
+  right item before any other candidate.
+
+What the score does not tell you:
+
+- The questions are well specified and the dataset is small and clean. Vague
+  questions and messy data are harder, and this does not measure them.
+- It is one run per question, so it says nothing about run-to-run variation.
+- The grader is simple: a number can match by coincidence. All 25 answers in
+  this run were also read against the expected values, and none was such a case.
+- 13 attempts failed on a dropped connection and were asked again with the
+  question unchanged. No question was reworded after seeing a result.
+
+```bash
+uv run python -m evals.run   # calls the model: needs credentials, costs money
+```
+
 ## Tests
 
 ```bash
@@ -222,6 +264,10 @@ analyst/
   store.py              Result handles (df_1, df_2, ...)
   prompts.py            System prompt
   cli.py                Terminal interface
+evals/
+  cases.py              The questions and the SQL that defines each right answer
+  grader.py             Checks an answer against the expected value
+  run.py                Runs the evaluation and writes RESULTS.md
 scripts/make_sample_data.py
 data/sample/            Synthetic CSVs
 tests/

@@ -117,7 +117,14 @@ def cost_usd(record: dict[str, Any]) -> float | None:
     return sum(count * price for count, price in zip(tokens, prices, strict=True)) / 1e6
 
 
-def build_report(records: list[dict[str, Any]]) -> str:
+def count_attempts(path: Path) -> int:
+    """How many runs the results file holds, counting repeated attempts at the same question."""
+    if not path.exists():
+        return 0
+    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def build_report(records: list[dict[str, Any]], attempts: int | None = None) -> str:
     """Markdown summary and per-question table for the saved records."""
     if not records:
         return "# Evaluation results\n\nNo results yet. Run `uv run python -m evals.run`.\n"
@@ -164,6 +171,14 @@ def build_report(records: list[dict[str, Any]]) -> str:
             f"| `{record['id']}` | {record['kind']} | {result} | {record['steps']} | {tools} "
             f"| {record['seconds']:.0f} s | {price} |"
         )
+    retried = (attempts or total) - total
+    if retried > 0:
+        lines += [
+            "",
+            f"{retried} earlier attempts ended in an error, such as a dropped connection, and were asked "
+            "again with the question unchanged. The table shows the latest attempt at each question; "
+            "every attempt is kept in `evals/results/results.jsonl`.",
+        ]
     lines += [
         "",
         "Time includes this machine's own overhead for starting the Python tool, so it says "
@@ -213,7 +228,7 @@ def main() -> None:
 
     saved = load_results(args.results)
     records = [saved[c.id] for c in CASES if c.id in saved]
-    args.report.write_text(build_report(records), encoding="utf-8")
+    args.report.write_text(build_report(records, count_attempts(args.results)), encoding="utf-8")
     correct = sum(r["correct"] for r in records)
     print(f"{correct} of {len(records)} correct. Report: {args.report}", flush=True)
 
