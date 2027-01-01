@@ -7,6 +7,8 @@ Upload CSV files or connect a database, then ask things like *"Which product
 category has the highest return rate?"* or *"Is revenue growing faster on
 weekends?"*
 
+**[Try the live demo](https://ai-data-analyst-zwvrn7zbtppk47yy5fqyr7.streamlit.app/)**: sample data only, a few questions per visit.
+
 ![The app answering "Which product category has the highest return rate?": it runs SQL, writes the answer, draws a bar chart and shows the queries it used](docs/demo.gif)
 
 ## Example run
