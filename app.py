@@ -44,7 +44,8 @@ def secrets_to_env() -> None:
 
 
 secrets_to_env()
-DEMO = DemoSettings.from_env()  # public-demo lockdown, off unless ANALYST_DEMO=1
+# Public-demo lockdown: ANALYST_DEMO decides; unset, it is on only on Streamlit Community Cloud.
+DEMO = DemoSettings.from_env(Path(__file__).resolve())
 
 SAMPLE_DIR = Path(__file__).parent / "data" / "sample"
 EXAMPLES = [

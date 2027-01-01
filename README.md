@@ -190,6 +190,12 @@ ANALYST_DEMO = "1"
 
 Dependencies install from `uv.lock` automatically.
 
+On Streamlit Community Cloud the lockdown also turns itself on when
+`ANALYST_DEMO` is missing, so a deployment that skipped the secrets is locked
+instead of open. The app recognises that host by the folder it runs from, which
+is a convention and not a guarantee: on any other host, set `ANALYST_DEMO=1`
+yourself. `ANALYST_DEMO=0` turns the lockdown off.
+
 ## Evaluation
 
 Tests show the loop works. They do not show the agent gets the right answer, so
