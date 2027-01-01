@@ -7,12 +7,26 @@ import pytest
 from test_agent import FakeClient, response, text, tool_use
 
 from analyst.agent import AnalystAgent, ToolResultEvent
-from analyst.demo import DailyBudget, DemoSettings
+from analyst.demo import DailyBudget, DemoSettings, demo_enabled
 from analyst.prompts import build_system
 from analyst.store import ResultStore
 from analyst.tools import ToolExecutor, tool_definitions
 
 APP = str(Path(__file__).parent.parent / "app.py")
+
+
+def test_public_host_is_locked_unless_told_otherwise(monkeypatch):
+    hosted = "/mount/src/ai-data-analyst/app.py"
+    monkeypatch.delenv("ANALYST_DEMO", raising=False)
+    assert demo_enabled(hosted)  # a deployment that forgot the setting is locked
+    assert not demo_enabled("/home/me/ai-data-analyst/app.py")
+    assert not demo_enabled(r"C:\code\ai-data-analyst\app.py")
+    assert not demo_enabled()
+    monkeypatch.setenv("ANALYST_DEMO", "0")
+    assert not demo_enabled(hosted)
+    assert not DemoSettings.from_env(hosted).enabled
+    monkeypatch.setenv("ANALYST_DEMO", "1")
+    assert demo_enabled("/home/me/ai-data-analyst/app.py")
 
 
 def test_python_tool_is_not_offered_without_python():
