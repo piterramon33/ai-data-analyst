@@ -45,7 +45,11 @@ def secrets_to_env() -> None:
 
 secrets_to_env()
 # Public-demo lockdown: ANALYST_DEMO decides; unset, it is on only on Streamlit Community Cloud.
-DEMO = DemoSettings.from_env(Path(__file__).resolve())
+# The default is set in the environment before the settings are read, so it holds
+# whichever version of analyst.demo the server still has in memory after a deploy.
+if Path(__file__).resolve().as_posix().startswith("/mount/src/"):
+    os.environ.setdefault("ANALYST_DEMO", "1")
+DEMO = DemoSettings.from_env()
 
 SAMPLE_DIR = Path(__file__).parent / "data" / "sample"
 EXAMPLES = [
